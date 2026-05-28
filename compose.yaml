@@ -1,0 +1,61 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: url-shortner-app
+
+    ports:
+      - "8000:8000"
+    
+    env_file:
+      - .env
+
+    depends_on:
+      - postgresql
+      - redis
+
+    volumes:
+      - .:/app
+
+    command: >
+      sh -c "
+      alembic upgrade head &&
+      uv run uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+      "
+
+  postgresql:
+    image: postgres:17
+
+    container_name: postgresql_db
+
+
+    environment:
+      POSTGRES_USER: myuser
+      POSTGRES_PASSWORD: mypassword
+      POSTGRES_DB: books_db
+
+    ports:
+      - "5432:5432"
+
+    
+    volumes:
+      - POSTGRESQL_DB:/var/lib/postgresql/data
+  redis:
+    image: redis:7
+
+    container_name: Redis
+
+    ports:
+      - "6379:6379"
+    
+    command: ["redis-server"]
+    
+
+
+volumes:
+  POSTGRESQL_DB:
+
+    
+    
+
