@@ -1,0 +1,10 @@
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.15.14
+
+    hooks:
+      # Runs lint checks
+      - id: ruff-check
+
+      # Auto formats code
+      - id: ruff-format

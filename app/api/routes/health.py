@@ -1,10 +1,10 @@
 from fastapi import APIRouter, Depends, HTTPException
-
-from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.db.models import HealthTable
 from app.db.session import get_db
+
 router = APIRouter()
 
 
@@ -17,14 +17,6 @@ async def health_check(db: AsyncSession = Depends(get_db)):
 
         row = response.scalars().first()
 
-        return {
-            "status" : "active"
-        }
+        return {"status": "active", "current rows": f"{row}"}
     except HTTPException as e:
-        raise HTTPException(status_code=503,detail= f"DB inactive :{e}")
-    
-
-
-
-
-    
+        raise HTTPException(status_code=503, detail=f"DB inactive :{e}")
